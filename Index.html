@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-Powered Cryptocurrency Market Intelligence Platform - Real-time market analysis with advanced technical indicators">
+    <title>CryptoAI Intelligence | By Biggfloww</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://api.coingecko.com">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🧠 CryptoAI Intelligence</h1>
+                    <span class="signature">By Biggfloww</span>
+                </div>
+                <div class="header-controls">
+                    <button class="btn-icon" id="settingsBtn" title="Settings">⚙️</button>
+                    <button class="btn-icon" id="themeToggle" title="Toggle Theme">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <div class="container">
+            <!-- Coin Search & Selector -->
+            <section class="coin-selector-section">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="coinSearch" 
+                        placeholder="Search cryptocurrency (e.g., Bitcoin, ETH)..." 
+                        autocomplete="off"
+                    >
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+                
+                <div class="quick-select">
+                    <h3>Quick Select:</h3>
+                    <div class="coin-chips" id="quickSelectCoins">
+                        <button class="chip active" data-coin="bitcoin">BTC</button>
+                        <button class="chip" data-coin="ethereum">ETH</button>
+                        <button class="chip" data-coin="solana">SOL</button>
+                        <button class="chip" data-coin="binancecoin">BNB</button>
+                        <button class="chip" data-coin="ripple">XRP</button>
+                        <button class="chip" data-coin="cardano">ADA</button>
+                        <button class="chip" data-coin="dogecoin">DOGE</button>
+                    </div>
+                </div>
+
+                <div class="favorites-section">
+                    <h3>⭐ Favorites</h3>
+                    <div class="favorites-list" id="favoritesList">
+                        <p class="empty-state">No favorites yet. Add coins to your watchlist!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Market Overview Dashboard -->
+            <section class="market-overview">
+                <h2>📊 Market Overview</h2>
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <div class="card-label">Bitcoin Dominance</div>
+                        <div class="card-value" id="btcDominance">--</div>
+                        <div class="card-change" id="btcDominanceChange">--</div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-label">Total Market Cap</div>
+                        <div class="card-value" id="totalMarketCap">--</div>
+                        <div class="card-change" id="marketCapChange">--</div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-label">24h Volume</div>
+                        <div class="card-value" id="totalVolume">--</div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-label">Market Sentiment</div>
+                        <div class="card-value" id="marketSentiment">--</div>
+                        <div class="sentiment-bar">
+                            <div class="sentiment-fill" id="sentimentFill"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trending Coins -->
+            <section class="trending-section">
+                <h2>🔥 Trending Now</h2>
+                <div class="trending-grid" id="trendingCoins">
+                    <div class="loading">Loading trending coins...</div>
+                </div>
+            </section>
+
+            <!-- Selected Coin Analysis -->
+            <section class="analysis-section" id="analysisSection">
+                <div class="coin-header">
+                    <div class="coin-info">
+                        <img id="coinImage" src="" alt="" class="coin-image">
+                        <div>
+                            <h2 id="coinName">Bitcoin</h2>
+                            <span id="coinSymbol" class="coin-symbol">BTC</span>
+                        </div>
+                    </div>
+                    <div class="coin-price-info">
+                        <div class="current-price" id="currentPrice">$0.00</div>
+                        <div class="price-change" id="priceChange">0.00%</div>
+                    </div>
+                    <button class="btn-favorite" id="addFavoriteBtn" title="Add to Favorites">⭐</button>
+                </div>
+
+                <!-- AI Signal Panel -->
+                <div class="signal-panel" id="signalPanel">
+                    <div class="signal-header">
+                        <h3>🤖 AI Signal Analysis</h3>
+                        <div class="signal-status" id="signalStatus">
+                            <span class="signal-badge neutral">ANALYZING...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="confidence-meter">
+                        <div class="confidence-label">
+                            <span>Confidence Level</span>
+                            <span id="confidenceValue">0%</span>
+                        </div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidenceFill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Market Summary -->
+                    <div class="market-summary" id="marketSummary">
+                        <h4>📝 Market Summary</h4>
+                        <p id="summaryText">Initializing AI analysis engine...</p>
+                    </div>
+
+                    <!-- Signal Reasoning -->
+                    <div class="signal-reasoning">
+                        <h4>🔍 Signal Reasoning</h4>
+                        <div id="reasoningList" class="reasoning-list">
+                            <div class="loading">Analyzing market conditions...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Indicators Dashboard -->
+                <div class="indicators-dashboard">
+                    <h3>📈 Technical Indicators</h3>
+                    <div class="indicators-grid">
+                        <!-- Trend Analysis -->
+                        <div class="indicator-card">
+                            <div class="indicator-header">
+                                <span class="indicator-name">Trend Analysis</span>
+                                <span class="indicator-score" id="trendScore">--</span>
+                            </div>
+                            <div class="indicator-details" id="trendDetails">
+                                <div class="detail-row">
+                                    <span>Short-term:</span>
+                                    <span id="trendShort">--</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Mid-term:</span>
+                                    <span id="trendMid">--</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Long-term:</span>
+                                    <span id="trendLong">--</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Momentum -->
+                        <div class="indicator-card">
+                            <div class="indicator-header">
+                                <span class="indicator-name">Momentum</span>
+                                <span class="indicator-score" id="momentumScore">--</span>
+                            </div>
+                            <div class="indicator-details">
+                                <div class="detail-row">
+                                    <span>RSI (14):</span>
+                                    <span id="rsiValue">--</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Stochastic RSI:</span>
+                                    <span id="stochRsiValue">--</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Strength:</span>
+                                    <span id="momentumStrength">--</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Moving Averages -->
+                        <div class="indicator-card">
+                            <div class="indicator-header">
+                                <span class="indicator-name">Moving Averages</span>
+                                <span class="indicator-score" id="maScore">--</span>
+                            </div>
+                            <div class="indicator-details">
+                                <div class="detail-row">
+                                    <span>EMA 20:</span>
+                                    <span id="ema20">--</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>EMA 50:</span>
+                                    <span id="ema50">--</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>EMA 200:</span>
+                                    <span id="ema200">--</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Volume -->
+                        <div class="indicator-card">
+                            <div class="indicator-header">
+                                <span class="indicator-name">Volume Analysis</span>
+                                <span class="indicator-score" id="volumeScore">--</span>
+                            </div>
+                            <div class="indicator-details">
+                                <div class="detail-row">
+                                    <span>Relative Volume:</span>
+                                    <span id="relativeVolume">--</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Volume Trend:</span>
+                                    <span id="volumeTrend">--</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Confirmation:</span>
+                                    <span id="volumeConfirmation">--</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Volatility -->
+                        <div class="indicator-card">
+                            <div class="indicator-header">
+                                <span class="indicator-name">Volatility</span>
+                                <span class="indicator-score" id="volatilityScore">--</span>
+                            </div>
+                            <div class="indicator-details">
+                                <div class="detail-row">
+                                    <span>ATR:</span>
+                                    <span id="atrValue">--</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Bollinger Position:</span>
+                                    <span id="bbPosition">--</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Risk Level:</span>
+                                    <span id="riskLevel">--</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Market Structure -->
+                        <div class="indicator-card">
+                            <div class="indicator-header">
+                                <span class="indicator-name">Market Structure</span>
+                                <span class="indicator-score" id="structureScore">--</span>
+                            </div>
+                            <div class="indicator-details">
+                                <div class="detail-row">
+                                    <span>Pattern:</span>
+                                    <span id="structurePattern">--</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Support:</span>
+                                    <span id="supportLevel">--</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Resistance:</span>
+                                    <span id="resistanceLevel">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Multi-Timeframe Analysis -->
+                <div class="timeframe-analysis">
+                    <h3>⏱️ Multi-Timeframe Analysis</h3>
+                    <div class="timeframe-grid">
+                        <div class="timeframe-card" data-timeframe="5m">
+                            <div class="tf-label">5 Minutes</div>
+                            <div class="tf-signal" id="tf5m">--</div>
+                            <div class="tf-confidence" id="tf5mConf">--</div>
+                        </div>
+                        <div class="timeframe-card" data-timeframe="15m">
+                            <div class="tf-label">15 Minutes</div>
+                            <div class="tf-signal" id="tf15m">--</div>
+                            <div class="tf-confidence" id="tf15mConf">--</div>
+                        </div>
+                        <div class="timeframe-card" data-timeframe="1h">
+                            <div class="tf-label">1 Hour</div>
+                            <div class="tf-signal" id="tf1h">--</div>
+                            <div class="tf-confidence" id="tf1hConf">--</div>
+                        </div>
+                        <div class="timeframe-card" data-timeframe="4h">
+                            <div class="tf-label">4 Hours</div>
+                            <div class="tf-signal" id="tf4h">--</div>
+                            <div class="tf-confidence" id="tf4hConf">--</div>
+                        </div>
+                        <div class="timeframe-card" data-timeframe="1d">
+                            <div class="tf-label">1 Day</div>
+                            <div class="tf-signal" id="tf1d">--</div>
+                            <div class="tf-confidence" id="tf1dConf">--</div>
+                        </div>
+                        <div class="timeframe-card" data-timeframe="1w">
+                            <div class="tf-label">1 Week</div>
+                            <div class="tf-signal" id="tf1w">--</div>
+                            <div class="tf-confidence" id="tf1wConf">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risk Management -->
+                <div class="risk-management">
+                    <h3>🛡️ Risk Management</h3>
+                    <div class="risk-grid">
+                        <div class="risk-card">
+                            <div class="risk-label">Suggested Entry</div>
+                            <div class="risk-value" id="entryPrice">--</div>
+                        </div>
+                        <div class="risk-card">
+                            <div class="risk-label">Stop Loss</div>
+                            <div class="risk-value danger" id="stopLoss">--</div>
+                        </div>
+                        <div class="risk-card">
+                            <div class="risk-label">Take Profit 1</div>
+                            <div class="risk-value success" id="takeProfit1">--</div>
+                        </div>
+                        <div class="risk-card">
+                            <div class="risk-label">Take Profit 2</div>
+                            <div class="risk-value success" id="takeProfit2">--</div>
+                        </div>
+                        <div class="risk-card">
+                            <div class="risk-label">Risk/Reward</div>
+                            <div class="risk-value" id="riskReward">--</div>
+                        </div>
+                        <div class="risk-card">
+                            <div class="risk-label">Risk Score</div>
+                            <div class="risk-value" id="riskScore">--</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Signal History -->
+            <section class="signal-history">
+                <h2>📜 Signal History</h2>
+                <div class="history-controls">
+                    <button class="btn-secondary" id="clearHistoryBtn">Clear History</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <p class="empty-state">No signals generated yet</p>
+                </div>
+            </section>
+
+            <!-- Top Gainers/Losers -->
+            <section class="movers-section">
+                <div class="movers-grid">
+                    <div class="movers-card">
+                        <h3>📈 Top Gainers (24h)</h3>
+                        <div class="movers-list" id="topGainers">
+                            <div class="loading">Loading...</div>
+                        </div>
+                    </div>
+                    <div class="movers-card">
+                        <h3>📉 Top Losers (24h)</h3>
+                        <div class="movers-list" id="topLosers">
+                            <div class="loading">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Settings</h2>
+                <button class="btn-close" id="closeSettings">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-group">
+                    <label>Confidence Threshold (%)</label>
+                    <input 
+                        type="range" 
+                        id="confidenceThreshold" 
+                        min="70" 
+                        max="95" 
+                        value="85" 
+                        step="5"
+                    >
+                    <span id="thresholdVa
